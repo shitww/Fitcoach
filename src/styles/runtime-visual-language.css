@@ -5,52 +5,52 @@
 
 :root {
   /* ── Surface Depth Tokens ── */
-  --rvl-surface-base: rgb(var(--background) / 0.92);
-  --rvl-surface-1: rgb(var(--foreground) / 0.02);
-  --rvl-surface-2: rgb(var(--foreground) / 0.04);
-  --rvl-surface-3: rgb(var(--foreground) / 0.06);
-  --rvl-surface-elevated: rgb(var(--foreground) / 0.07);
-  --rvl-glass: rgb(var(--foreground) / 0.01);
+  --rvl-surface-base: color-mix(in srgb, rgb(var(--background)) 92%, transparent);
+  --rvl-surface-1: color-mix(in srgb, rgb(var(--foreground)) 3%, rgb(var(--card)));
+  --rvl-surface-2: color-mix(in srgb, rgb(var(--foreground)) 5%, rgb(var(--card)));
+  --rvl-surface-3: color-mix(in srgb, rgb(var(--foreground)) 8%, rgb(var(--card)));
+  --rvl-surface-elevated: color-mix(in srgb, rgb(var(--foreground)) 10%, rgb(var(--card)));
+  --rvl-glass: color-mix(in srgb, rgb(var(--card)) 60%, transparent);
 
   /* ── Border Tokens ── */
-  --rvl-border-subtle: rgb(var(--foreground) / 0.06);
-  --rvl-border-med: rgb(var(--foreground) / 0.10);
-  --rvl-border-glow: rgb(var(--foreground) / 0.14);
+  --rvl-border-subtle: color-mix(in srgb, rgb(var(--foreground)) 8%, rgb(var(--card)));
+  --rvl-border-med: color-mix(in srgb, rgb(var(--foreground)) 14%, rgb(var(--card)));
+  --rvl-border-glow: color-mix(in srgb, rgb(var(--foreground)) 20%, rgb(var(--card)));
 
   /* ── Typography Hierarchy ── */
-  --rvl-text-label: rgb(var(--foreground) / 0.30);
-  --rvl-text-faint: rgb(var(--foreground) / 0.40);
-  --rvl-text-med: rgb(var(--foreground) / 0.55);
-  --rvl-text-high: rgb(var(--foreground) / 0.80);
-  --rvl-text-hero: rgb(var(--foreground) / 0.92);
+  --rvl-text-label: color-mix(in srgb, rgb(var(--foreground)) 30%, rgb(var(--background)));
+  --rvl-text-faint: color-mix(in srgb, rgb(var(--foreground)) 45%, rgb(var(--background)));
+  --rvl-text-med: color-mix(in srgb, rgb(var(--foreground)) 65%, rgb(var(--background)));
+  --rvl-text-high: color-mix(in srgb, rgb(var(--foreground)) 85%, rgb(var(--background)));
+  --rvl-text-hero: rgb(var(--foreground));
 
-  /* ── Active State ── */
-  --rvl-active: #B8FF2B;
-  --rvl-active-dim: rgba(184, 255, 43, 0.08);
-  --rvl-active-glow: rgba(184, 255, 43, 0.18);
+  /* ── Active State ── Accent derived from semantic primary */
+  --rvl-active: rgb(var(--primary));
+  --rvl-active-dim: color-mix(in srgb, rgb(var(--primary)) 10%, transparent);
+  --rvl-active-glow: color-mix(in srgb, rgb(var(--primary)) 18%, transparent);
 
   /* ── Rest State ── */
-  --rvl-rest: #00E5CC;
-  --rvl-rest-dim: rgba(0, 229, 204, 0.08);
-  --rvl-rest-glow: rgba(0, 229, 204, 0.18);
+  --rvl-rest: rgb(var(--recovery));
+  --rvl-rest-dim: color-mix(in srgb, rgb(var(--recovery)) 10%, transparent);
+  --rvl-rest-glow: color-mix(in srgb, rgb(var(--recovery)) 18%, transparent);
 
   /* ── Fatigue State ── */
-  --rvl-fatigue: #FF9940;
-  --rvl-fatigue-dim: rgba(255, 153, 64, 0.08);
-  --rvl-fatigue-glow: rgba(255, 153, 64, 0.18);
+  --rvl-fatigue: rgb(var(--warning));
+  --rvl-fatigue-dim: color-mix(in srgb, rgb(var(--warning)) 10%, transparent);
+  --rvl-fatigue-glow: color-mix(in srgb, rgb(var(--warning)) 18%, transparent);
 
-  /* ── Completion State ── */
-  --rvl-complete: #FFD700;
-  --rvl-complete-dim: rgba(255, 215, 0, 0.08);
-  --rvl-complete-glow: rgba(255, 215, 0, 0.20);
+  /* ── Completion / PR State ── */
+  --rvl-complete: rgb(var(--success));
+  --rvl-complete-dim: color-mix(in srgb, rgb(var(--success)) 10%, transparent);
+  --rvl-complete-glow: color-mix(in srgb, rgb(var(--success)) 18%, transparent);
 
   /* ── Transition / Prediction ── */
-  --rvl-transition: #8B5CF6;
-  --rvl-transition-dim: rgba(139, 92, 246, 0.08);
-  --rvl-transition-glow: rgba(139, 92, 246, 0.18);
+  --rvl-transition: rgb(var(--accent));
+  --rvl-transition-dim: color-mix(in srgb, rgb(var(--accent)) 10%, transparent);
+  --rvl-transition-glow: color-mix(in srgb, rgb(var(--accent)) 18%, transparent);
 
   /* ── Neutral Accent ── */
-  --rvl-accent: #B8FF2B;
+  --rvl-accent: rgb(var(--primary));
 
   /* ── Motion Curves ── */
   --rvl-motion-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -86,22 +86,27 @@
 /* NOTE: body background is controlled by globals.css semantic tokens */
 
 .rvl-ambient-active {
-  background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(184, 255, 43, 0.06) 0%, transparent 70%),
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, rgb(var(--primary)) 5%, transparent) 0%, transparent 70%),
               linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--background)) 100%);
 }
 
 .rvl-ambient-rest {
-  background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(0, 229, 204, 0.05) 0%, transparent 70%),
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, rgb(var(--recovery)) 4%, transparent) 0%, transparent 70%),
               linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--background)) 100%);
 }
 
 .rvl-ambient-fatigue {
-  background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(255, 153, 64, 0.05) 0%, transparent 70%),
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, rgb(var(--warning)) 4%, transparent) 0%, transparent 70%),
               linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--background)) 100%);
 }
 
 .rvl-ambient-complete {
-  background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(255, 215, 0, 0.06) 0%, transparent 70%),
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, rgb(var(--success)) 5%, transparent) 0%, transparent 70%),
+              linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--background)) 100%);
+}
+
+.rvl-ambient-neutral {
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, rgb(var(--foreground)) 2%, transparent) 0%, transparent 70%),
               linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--background)) 100%);
 }
 
@@ -133,27 +138,27 @@
 
 /* ── Glow System ── */
 .rvl-glow-active {
-  box-shadow: 0 0 40px var(--rvl-active-glow), 0 0 80px rgba(184, 255, 43, 0.06), inset 0 1px 0 rgb(var(--foreground) / 0.05);
+  box-shadow: 0 0 40px var(--rvl-active-glow), 0 0 80px color-mix(in srgb, rgb(var(--primary)) 4%, transparent), inset 0 1px 0 rgb(var(--foreground) / 0.05);
 }
 
 .rvl-glow-rest {
-  box-shadow: 0 0 40px var(--rvl-rest-glow), 0 0 80px rgba(0, 229, 204, 0.05), inset 0 1px 0 rgb(var(--foreground) / 0.05);
+  box-shadow: 0 0 40px var(--rvl-rest-glow), 0 0 80px color-mix(in srgb, rgb(var(--recovery)) 4%, transparent), inset 0 1px 0 rgb(var(--foreground) / 0.05);
 }
 
 .rvl-glow-fatigue {
-  box-shadow: 0 0 40px var(--rvl-fatigue-glow), 0 0 80px rgba(255, 153, 64, 0.05), inset 0 1px 0 rgb(var(--foreground) / 0.05);
+  box-shadow: 0 0 40px var(--rvl-fatigue-glow), 0 0 80px color-mix(in srgb, rgb(var(--warning)) 4%, transparent), inset 0 1px 0 rgb(var(--foreground) / 0.05);
 }
 
 .rvl-glow-complete {
-  box-shadow: 0 0 40px var(--rvl-complete-glow), 0 0 80px rgba(255, 215, 0, 0.06), inset 0 1px 0 rgb(var(--foreground) / 0.05);
+  box-shadow: 0 0 40px var(--rvl-complete-glow), 0 0 80px color-mix(in srgb, rgb(var(--success)) 4%, transparent), inset 0 1px 0 rgb(var(--foreground) / 0.05);
 }
 
 .rvl-glow-ring-active {
-  filter: drop-shadow(0 0 12px var(--rvl-active-glow)) drop-shadow(0 0 24px rgba(184, 255, 43, 0.10));
+  filter: drop-shadow(0 0 12px var(--rvl-active-glow)) drop-shadow(0 0 24px color-mix(in srgb, rgb(var(--primary)) 8%, transparent));
 }
 
 .rvl-glow-ring-rest {
-  filter: drop-shadow(0 0 12px var(--rvl-rest-glow)) drop-shadow(0 0 24px rgba(0, 229, 204, 0.08));
+  filter: drop-shadow(0 0 12px var(--rvl-rest-glow)) drop-shadow(0 0 24px color-mix(in srgb, rgb(var(--recovery)) 6%, transparent));
 }
 
 /* ── Typography Helpers ── */
@@ -197,12 +202,12 @@
 
 @keyframes rvl-pulse-active {
   0%, 100% { box-shadow: 0 0 20px var(--rvl-active-glow); }
-  50% { box-shadow: 0 0 40px var(--rvl-active-glow), 0 0 80px rgba(184, 255, 43, 0.08); }
+  50% { box-shadow: 0 0 40px var(--rvl-active-glow), 0 0 80px color-mix(in srgb, rgb(var(--primary)) 6%, transparent); }
 }
 
 @keyframes rvl-pulse-rest {
   0%, 100% { box-shadow: 0 0 20px var(--rvl-rest-glow); }
-  50% { box-shadow: 0 0 40px var(--rvl-rest-glow), 0 0 80px rgba(0, 229, 204, 0.06); }
+  50% { box-shadow: 0 0 40px var(--rvl-rest-glow), 0 0 80px color-mix(in srgb, rgb(var(--recovery)) 5%, transparent); }
 }
 
 @keyframes rvl-float-up {
@@ -237,14 +242,14 @@
 
 /* ── Button Primitives ── */
 .rvl-btn-primary {
-  background: linear-gradient(135deg, var(--rvl-active), #7CDD00);
-  color: rgb(var(--shadow));
+  background: linear-gradient(135deg, rgb(var(--primary)), color-mix(in srgb, rgb(var(--primary)) 80%, rgb(var(--foreground))));
+  color: rgb(var(--primary-foreground));
   border: none;
   border-radius: var(--rvl-radius-xl);
   font-weight: 800;
   font-size: var(--rvl-body);
   letter-spacing: -0.01em;
-  box-shadow: 0 0 24px var(--rvl-active-glow), inset 0 1px 0 rgb(var(--foreground) / 0.3);
+  box-shadow: 0 0 24px var(--rvl-active-glow), inset 0 1px 0 rgb(var(--foreground) / 0.15);
   transition: all 0.2s var(--rvl-motion-snap);
 }
 

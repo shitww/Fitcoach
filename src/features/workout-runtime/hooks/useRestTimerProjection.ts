@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useWorkoutTimer, selectRestSecondsRemaining } from "@/stores/workoutTimer";
+import { useSessionContext } from "../domain/sessionContextEngine";
 
 export type RestPhase = "idle" | "normal" | "warning" | "overtime";
 
@@ -18,9 +18,15 @@ function fmt(secs: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+/**
+ * DEPRECATED: Use useSessionContext() directly
+ * This hook is now a thin wrapper for backward compatibility
+ */
 export function useRestTimerProjection(durationTotal: number = 90): RestTimerProjection {
-  const secondsRemaining = useWorkoutTimer(selectRestSecondsRemaining);
-  const isRestActive = useWorkoutTimer((s) => s.restTimer.phase === "running");
+  const { rest } = useSessionContext();
+  const secondsRemaining = rest.remainingTime.seconds;
+  // Rest is active if there are remaining seconds
+  const isRestActive = secondsRemaining > 0;
 
   return useMemo(() => {
     const secs = Math.max(0, secondsRemaining);

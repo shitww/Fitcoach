@@ -1,7 +1,8 @@
 'use client';
 import { memo, useEffect, useState } from 'react';
 import { Timer, HeartPulse, ArrowUp } from 'lucide-react';
-import { useWorkoutTimer, selectRestSecondsRemaining } from '@/stores/workoutTimer';
+import { useSessionContext } from '@/features/workout-runtime/domain/sessionContextEngine';
+import { useWorkoutCommands } from '@/features/workout-runtime/commands';
 
 interface RestSurfaceProps {
   nextWeight?: number;
@@ -11,7 +12,9 @@ interface RestSurfaceProps {
 }
 
 const RestSurface = memo(function RestSurface({ nextWeight, nextReps, nextExercise, onSkipRest }: RestSurfaceProps) {
-  const restSecs = useWorkoutTimer(selectRestSecondsRemaining);
+  const { dispatch } = useWorkoutCommands();
+  const { rest } = useSessionContext();
+  const restSecs = rest.remainingTime.seconds;
   const [breathe, setBreathe] = useState(0);
 
   useEffect(() => {

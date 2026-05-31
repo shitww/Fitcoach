@@ -1,15 +1,12 @@
 "use client";
 
-import { useCallback } from "react";
-import { useShallow } from "zustand/shallow";
-import {
-  useWorkoutSession,
-  type SessionExercise,
-  type SessionSet,
-  selectActiveExerciseSets,
-  selectActiveExerciseVolume,
-} from "@/stores/workoutSession";
-import { useWorkoutTimer } from "@/stores/workoutTimer";
+/**
+ * DEPRECATED: Use direct store selectors instead
+ * This file is kept for backward compatibility during migration.
+ */
+
+import { useWorkoutSession } from "@/stores/workoutSession";
+import type { SessionSet } from "@/stores/workoutSession";
 
 export interface ExerciseProjection {
   name: string;
@@ -20,44 +17,49 @@ export interface ExerciseProjection {
   isActive: boolean;
 }
 
+/**
+ * @deprecated Use direct store selectors instead
+ */
 export function useExerciseProjection(exerciseName: string): ExerciseProjection {
-  const { exercises, activeExerciseName } = useWorkoutSession(
-    useShallow((s) => ({
-      exercises: s.exercises,
-      activeExerciseName: s.activeExerciseName,
-    }))
-  );
+  // LAYER 4 FIX: Direct store subscription instead of SessionContext
+  const exercises = useWorkoutSession((s) => s.exercises);
+  const activeExerciseName = useWorkoutSession((s) => s.activeExerciseName);
 
-  const exercise = exercises.find((e) => e.name === exerciseName);
-  const completedSets = exercise?.sets.filter((s) => s.completed && !s.isWarmup).length ?? 0;
+  const exercise = exercises.find((e: {name: string}) => e.name === exerciseName);
+  const sets = exercise?.sets ?? [];
+  const completedSets = sets.filter((s: SessionSet) => s.completed).length;
+  const totalVolume = sets.reduce((sum: number, s: SessionSet) => sum + (s.weight * s.reps), 0);
 
   return {
     name: exerciseName,
-    sets: exercise?.sets ?? [],
-    totalVolume: exercise?.totalVolume ?? 0,
+    sets,
+    totalVolume,
     completedSets,
     currentSetNumber: completedSets + 1,
     isActive: activeExerciseName === exerciseName,
   };
 }
 
+/**
+ * @deprecated Use useWorkoutSession((s) => s.activeExerciseName) instead
+ */
 export function useActiveExerciseProjection(): ExerciseProjection {
-  const activeExerciseName = useWorkoutSession((s) => s.activeExerciseName);
-  return useExerciseProjection(activeExerciseName);
+  const activeName = useWorkoutSession((s) => s.activeExerciseName);
+  return useExerciseProjection(activeName);
 }
 
-export function useAllExercisesProjection(): SessionExercise[] {
+/**
+ * @deprecated Use useWorkoutSession((s) => s.exercises) instead
+ */
+export function useAllExercisesProjection() {
   return useWorkoutSession((s) => s.exercises);
 }
 
+/**
+ * @deprecated Use direct store access instead
+ */
 export function useSetProjection(exerciseName: string, setIndex: number): SessionSet | undefined {
-  return useWorkoutSession(
-    useCallback(
-      (s) => {
-        const ex = s.exercises.find((e) => e.name === exerciseName);
-        return ex?.sets[setIndex];
-      },
-      [exerciseName, setIndex]
-    )
-  );
+  const exercises = useWorkoutSession((s) => s.exercises);
+  const exercise = exercises.find((e: {name: string}) => e.name === exerciseName);
+  return exercise?.sets[setIndex];
 }

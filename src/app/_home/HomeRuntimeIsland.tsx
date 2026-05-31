@@ -1,7 +1,7 @@
                        "use client";
 
 import { useRouter } from "next/navigation";
-import { useWorkoutTimer } from "@/stores/workoutTimer";
+import { useSessionContext } from "@/features/workout-runtime/domain/sessionContextEngine";
 import { RuntimeHero } from "@/components/runtime-home";
 import type { DashboardBootstrap } from "@/lib/dashboard-bootstrap";
 
@@ -26,8 +26,10 @@ function getSubheadline(quickEntry: DashboardBootstrap["quickEntry"]) {
 
 export default function HomeRuntimeIsland({ bootstrap }: Props) {
   const router = useRouter();
-  const { isTrainingActive, isPaused } = useWorkoutTimer();
-  const hasActiveSession = isTrainingActive || isPaused;
+  const { machineState } = useSessionContext();
+  const isTrainingActive = machineState === 'ACTIVE';
+  const isPaused = machineState === 'PAUSED';
+  const hasActiveSession = isTrainingActive || isPaused || machineState === 'RESTING';
 
   const { quickEntry } = bootstrap;
 

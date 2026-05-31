@@ -2,7 +2,6 @@
 
 import { useCallback, useRef } from "react";
 import { useWorkoutSession } from "@/stores/workoutSession";
-import { useWorkoutTimer } from "@/stores/workoutTimer";
 
 export interface AIInsight {
   id: string;
@@ -85,9 +84,8 @@ export function useAIObserver(): AIObserverState {
  * UI layer can display as inline hint or chip.
  */
 export function useAISuggestions(exerciseName: string) {
-  const exercise = useWorkoutSession((s) =>
-    s.exercises.find((e) => e.name === exerciseName)
-  );
+  const exercises = useWorkoutSession((s) => s.exercises);
+  const exercise = exercises.find((e: {name: string}) => e.name === exerciseName);
 
   const completedSets = exercise?.sets.filter((s) => s.completed && !s.isWarmup) ?? [];
   const lastSet = completedSets[completedSets.length - 1];

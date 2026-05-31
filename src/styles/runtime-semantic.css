@@ -256,8 +256,8 @@
   --layer-shadow: var(--rvl-active-glow);
 }
 .layer-execution .layer-cta {
-  background: linear-gradient(135deg, var(--rvl-active) 0%, var(--rvl-active-dim) 100%);
-  color: var(--rvl-accent-text);
+  background: linear-gradient(135deg, rgb(var(--primary)) 0%, var(--rvl-active-dim) 100%);
+  color: rgb(var(--primary-foreground));
   box-shadow: 0 0 20px var(--rvl-active-glow);
 }
 
