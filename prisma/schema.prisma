@@ -3,12 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider          = "postgresql"
-  // Vercel / serverless runtime: MUST use Supabase Transaction Pooler (pgBouncer)
-  // Example: postgresql://...@*.pooler.supabase.com:6543/postgres?pgbouncer=true
-  url               = env("DATABASE_URL")
-  // Direct connection is required for Prisma migrations (avoid pooler limitations).
-  directUrl         = env("DIRECT_URL")
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
 
 model Exercise {
