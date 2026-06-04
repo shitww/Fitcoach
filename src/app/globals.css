@@ -1,0 +1,640 @@
+@import "tailwindcss";
+
+/* =====================================================
+   FitCoach VNext Design Token System
+   Tailwind v4 · next-themes · RGB space-separated vars
+   Rules:
+   - All colors are semantic. Never use text-black/text-white.
+   - All surfaces use card tokens. Never use #111, #0a0a0a.
+   - All radius uses token. Never use arbitrary rounded values.
+   - All spacing uses token scale. Never use random padding.
+   ===================================================== */
+
+@theme inline {
+  /* ── Core palette ── */
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-popover: rgb(var(--popover));
+  --color-popover-foreground: rgb(var(--popover-foreground));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-accent: rgb(var(--accent));
+  --color-accent-foreground: rgb(var(--accent-foreground));
+  --color-destructive: rgb(var(--destructive));
+  --color-destructive-foreground: rgb(var(--destructive-foreground));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--input));
+  --color-ring: rgb(var(--ring));
+
+  /* ── Semantic states ── */
+  --color-success: rgb(var(--success));
+  --color-success-foreground: rgb(var(--success-foreground));
+  --color-warning: rgb(var(--warning));
+  --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-danger: rgb(var(--danger));
+  --color-danger-foreground: rgb(var(--danger-foreground));
+  --color-recovery: rgb(var(--recovery));
+  --color-recovery-foreground: rgb(var(--recovery-foreground));
+  --color-inactive: rgb(var(--inactive));
+  --color-inactive-foreground: rgb(var(--inactive-foreground));
+
+  /* ── Radius ── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* ── Typography (font-size tokens) ── */
+  --font-size-hero: 2.5rem;
+  --font-size-section: 1.25rem;
+  --font-size-metric: 0.875rem;
+  --font-size-secondary: 0.8125rem;
+  --font-size-caption: 0.6875rem;
+
+  /* ── Spacing tokens (semantic) ── */
+  --space-page: 1.5rem;
+  --space-section: 1rem;
+  --space-card: 1.25rem;
+  --space-inner: 0.75rem;
+  --space-tight: 0.5rem;
+}
+
+/* ── Dark theme (default) ───────────────────────────── */
+:root, .dark {
+  --radius: 0.75rem;
+
+  /* Page chrome */
+  --background: 0 0 0;
+  --foreground: 245 245 245;
+
+  /* Surfaces (WCAG-compliant hierarchy) */
+  --card: 10 10 10;
+  --card-foreground: 235 235 235;
+  --popover: 10 10 10;
+  --popover-foreground: 235 235 235;
+  --secondary: 22 22 22;
+  --secondary-foreground: 220 220 220;
+  --muted: 32 32 32;
+  --muted-foreground: 160 160 160; /* 3.0:1 on card, 4.5:1 intended for large text only */
+
+  /* Brand / accent — electric lime for power feel */
+  --primary: 204 255 0;
+  --primary-foreground: 0 0 0;
+  --accent: 204 255 0;
+  --accent-foreground: 0 0 0;
+
+  /* Feedback (WCAG AA on dark surfaces) */
+  --destructive: 255 59 92;
+  --destructive-foreground: 255 255 255;
+  --success: 52 211 153;
+  --success-foreground: 0 0 0;
+  --warning: 251 191 36;
+  --warning-foreground: 0 0 0;
+  --danger: 255 59 92;
+  --danger-foreground: 255 255 255;
+  --recovery: 52 211 153;
+  --recovery-foreground: 0 0 0;
+  --inactive: 120 120 120;
+  --inactive-foreground: 0 0 0;
+
+  /* Borders & forms */
+  --border: 50 50 50;
+  --input: 50 50 50;
+  --ring: 204 255 0;
+
+  /* VNext semantic overlays (no legacy hex/rgba) */
+  --overlay: 0 0 0;
+  --overlay-foreground: 245 245 245;
+
+  /* ── Semantic surface & text (VNext) ── */
+  /* surface = card, surface-2 = secondary, surface-3 = muted */
+  --surface: rgb(var(--card));
+  --surface-2: rgb(var(--secondary));
+  --surface-3: rgb(var(--muted));
+  --border-accent: color-mix(in srgb, var(--primary) 25%, transparent);
+
+  /* Text hierarchy */
+  --text-high: rgb(var(--card-foreground));
+  --text-med: rgb(var(--secondary-foreground));
+  --text-low: rgb(var(--muted-foreground));
+  --text-faint: color-mix(in srgb, var(--foreground) 40%, transparent);
+
+  /* Accent variants */
+  --accent: rgb(var(--primary));
+  --accent-dim: color-mix(in srgb, var(--primary) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--primary) 25%, transparent);
+  --accent-text: rgb(var(--primary-foreground));
+
+  /* Nav / top bar */
+  --nav-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --top-bg: color-mix(in srgb, var(--background) 95%, transparent);
+}
+
+/* ── Light theme ─────────────────────────────────────── */
+.light {
+  --background: 250 250 250;
+  --foreground: 18 18 22;
+  --card: 255 255 255;
+  --card-foreground: 18 18 22;
+  --popover: 255 255 255;
+  --popover-foreground: 18 18 22;
+  --secondary: 240 240 240;
+  --secondary-foreground: 24 24 27;
+  --muted: 228 228 231;
+  --muted-foreground: 100 100 108; /* 4.5:1 on white */
+  --primary: 0 0 0;
+  --primary-foreground: 255 255 255;
+  --accent: 0 0 0;
+  --accent-foreground: 255 255 255;
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+  --success: 21 128 61;
+  --success-foreground: 255 255 255;
+  --warning: 180 83 9;
+  --warning-foreground: 255 255 255;
+  --danger: 220 38 38;
+  --danger-foreground: 255 255 255;
+  --recovery: 21 128 61;
+  --recovery-foreground: 255 255 255;
+  --inactive: 150 150 150;
+  --inactive-foreground: 255 255 255;
+  --border: 212 212 216;
+  --input: 212 212 216;
+  --ring: 0 0 0;
+  --overlay: 255 255 255;
+  --overlay-foreground: 18 18 22;
+
+  /* ── Semantic surface & text (VNext) ── */
+  --surface: rgb(var(--card));
+  --surface-2: rgb(var(--secondary));
+  --surface-3: rgb(var(--muted));
+  --border-accent: color-mix(in srgb, var(--primary) 25%, transparent);
+
+  /* Text hierarchy */
+  --text-high: rgb(var(--card-foreground));
+  --text-med: rgb(var(--secondary-foreground));
+  --text-low: rgb(var(--muted-foreground));
+  --text-faint: color-mix(in srgb, var(--foreground) 40%, transparent);
+
+  /* Accent variants */
+  --accent: rgb(var(--primary));
+  --accent-dim: color-mix(in srgb, var(--primary) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--primary) 25%, transparent);
+  --accent-text: rgb(var(--primary-foreground));
+
+  /* Nav / top bar */
+  --nav-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --top-bg: color-mix(in srgb, var(--background) 95%, transparent);
+}
+
+/* Immediately apply background to html to prevent flash */
+html { background-color: rgb(var(--background)); }
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  .light {
+    color-scheme: light;
+  }
+
+  body {
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: var(--font-inter), var(--font-space-grotesk), 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+}
+
+@layer utilities {
+  /* ── VNext Card System ── */
+  .card-primary {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-lg);
+  }
+
+  .card-secondary {
+    background: rgb(var(--secondary));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-lg);
+  }
+
+  .card-glass {
+    background: color-mix(in srgb, rgb(var(--card)) 80%, transparent);
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+  }
+
+  .card-metric {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Typography System ── */
+  .text-hero {
+    font-size: var(--font-size-hero);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: rgb(var(--foreground));
+  }
+
+  .text-section {
+    font-size: var(--font-size-section);
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgb(var(--foreground));
+  }
+
+  .text-metric-label {
+    font-size: var(--font-size-metric);
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgb(var(--muted-foreground));
+  }
+
+  .text-secondary-body {
+    font-size: var(--font-size-secondary);
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgb(var(--muted-foreground));
+  }
+
+  .text-caption {
+    font-size: var(--font-size-caption);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgb(var(--muted-foreground));
+  }
+
+  /* ── Runtime Layout System ── */
+
+  /* Page shell: full-height scrollable container */
+  .page-shell {
+    min-height: 100dvh;
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Page content: max-width constrained scrollable area */
+  .page-content {
+    flex: 1;
+    width: 100%;
+    max-width: 42rem; /* ~672px — mobile-first, tablet-comfortable */
+    margin-inline: auto;
+    padding: var(--space-page);
+    padding-bottom: calc(var(--space-page) + 5rem); /* bottom tab bar clearance */
+  }
+
+  /* Page content — no bottom tab (modal/detail pages) */
+  .page-content-bare {
+    flex: 1;
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: var(--space-page);
+    padding-bottom: var(--space-page);
+  }
+
+  /* Section block: consistent vertical rhythm */
+  .section {
+    margin-bottom: var(--space-section);
+  }
+
+  .section + .section {
+    margin-top: var(--space-section);
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--muted-foreground));
+    margin-bottom: 0.625rem;
+  }
+
+  /* Card rhythm: consistent gap between stacked cards */
+  .card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem;
+  }
+
+  .card-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* Page header */
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, rgb(var(--background)) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgb(var(--border) / 0.4);
+    padding: 0.75rem var(--space-page);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Metric card variants */
+  .metric-hero {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .metric-compact {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-md);
+    padding: 0.875rem;
+  }
+
+  .metric-inline {
+    background: rgb(var(--secondary));
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .metric-trend {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ── Focus ring ── */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(var(--ring));
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted-foreground));
+  }
+}
+
+/* ── Page & widget entrance animations ─────────────────── */
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Touch UX: remove 300 ms tap delay & ghost highlight ── */
+button,
+a,
+[role="button"],
+[role="tab"],
+input[type="submit"],
+input[type="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Press feedback: instant scale on tap so buttons feel responsive ── */
+button:active,
+[role="button"]:active,
+[role="tab"]:active {
+  transform: scale(0.96);
+  transition: transform 0.08s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0)   scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.96); }
+}
+
+@keyframes scan-line {
+  0%   { top: 0%; }
+  50%  { top: 95%; }
+  100% { top: 0%; }
+}
+
+/* ── PWA: standalone mode adjustments ──────────────────── */
+
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Prevent rubber-band / overscroll glow */
+html {
+  overscroll-behavior-y: none;
+}
+
+/* ── Staged reveal (dashboard streaming cohesion) ── */
+@keyframes revealFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.staged-reveal .reveal-item {
+  opacity: 0;
+  animation: revealFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Workout OS: semantic tokens (VNext) ────────────────────── */
+:root, .dark {
+  --wo-overlay-bg:        color-mix(in srgb, rgb(var(--background)) 93%, transparent);
+  --wo-overlay-bg-light:  color-mix(in srgb, rgb(var(--background)) 55%, transparent);
+  --wo-rest-color:        rgb(var(--warning));
+  --wo-rest-urgent:       rgb(var(--danger));
+  --wo-rest-glow:         color-mix(in srgb, rgb(var(--warning)) 14%, transparent);
+  --wo-rest-urgent-glow:  color-mix(in srgb, rgb(var(--danger)) 14%, transparent);
+  --wo-strength-shadow:   color-mix(in srgb, rgb(var(--accent)) 22%, transparent);
+  --wo-recovery:          rgb(var(--recovery));
+}
+
+/* ── Workout OS: keyframes ─────────────────────────── */
+
+@keyframes wo-slide-up {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes wo-number-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wo-badge-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Phase 3: Workout execution micro-animations ── */
+
+@keyframes p3-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.25; }
+  50%       { transform: scale(1.14); opacity: 0.45; }
+}
+
+@keyframes p3-fade-up {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes p3-flash {
+  0%   { opacity: 1; }
+  40%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%      { transform: scale(1.02); opacity: 1;   }
+}
+
+/* ── 训练"完成此组"按钮 ── */
+.btn-log-active {
+  background: rgb(var(--success));
+  color: rgb(var(--success-foreground));
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.35);
+}
+.btn-log-idle {
+  background: var(--surface-2);
+  color: var(--text-med);
+  border: 2px dashed var(--border);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .btn-accent {
+    transition: none;
+  }
+
+  .btn-accent:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Mobile Safe Area Utilities ───────────────────────────── */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-left { padding-left: env(safe-area-inset-left); }
+.safe-right { padding-right: env(safe-area-inset-right); }
+
+/* Prevent callout / text selection on training UI elements */
+.no-select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Disable double-tap zoom on buttons */
+.touch-manipulation {
+  touch-action: manipulation;
+}
