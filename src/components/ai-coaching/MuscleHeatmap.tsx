@@ -33,7 +33,7 @@ export const MuscleHeatmap: React.FC<Props> = ({ period = 'month' }) => {
   };
 
   const getAccent = (v: number) =>
-    v === 0 ? 'text-muted-foreground' : v < 1000 ? '#a3e635' : v < 5000 ? '#84cc16' : '#ef4444';
+    v === 0 ? 'text-muted-foreground' : v < 1000 ? 'text-lime-400' : v < 5000 ? 'text-lime-500' : 'text-red-400';
 
   return (
     <div className="rounded-2xl p-5 bg-card border border-border">

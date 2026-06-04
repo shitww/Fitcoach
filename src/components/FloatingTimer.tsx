@@ -51,7 +51,9 @@ export default function FloatingTimer() {
 
   const handleEnd = () => {
     if (hasContent) {
-      setShowEndConfirm(true);
+      // 有训练内容：跳转到训练页面让用户点击"完成训练"按钮保存
+      setShowSheet(false);
+      router.push('/workout?action=finish');
     } else {
       // No content — just stop
       stopTraining();
@@ -90,7 +92,7 @@ export default function FloatingTimer() {
             top: 0,
             left: 0,
             right: 0,
-            zIndex: 9500,
+            zIndex: 45,
             display: 'flex',
             justifyContent: 'center',
             paddingTop: 'env(safe-area-inset-top, 8px)',

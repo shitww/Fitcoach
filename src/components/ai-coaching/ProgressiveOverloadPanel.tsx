@@ -15,6 +15,10 @@ interface VolumeTrendData {
   volume: number;
 }
 
+interface Props {
+  period?: string;
+}
+
 interface ProgressiveOverloadData {
   thisWeekVolume: number;
   lastWeekVolume: number;
@@ -22,7 +26,7 @@ interface ProgressiveOverloadData {
   newPRs: ExercisePR[];
 }
 
-export const ProgressiveOverloadPanel: React.FC = () => {
+export const ProgressiveOverloadPanel: React.FC<Props> = ({ period = 'month' }) => {
   const { data, isLoading } = useCachedFetch<ProgressiveOverloadData>(
     '/api/analysis/progressive-overload',
     { credentials: 'include' }
@@ -31,17 +35,20 @@ export const ProgressiveOverloadPanel: React.FC = () => {
   const d = data ?? { thisWeekVolume: 0, lastWeekVolume: 0, volumeTrend: [], newPRs: [] };
 
   const percentageChange = d.lastWeekVolume === 0
-    ? 100
+    ? (d.thisWeekVolume > 0 ? 100 : 0)
     : Math.round(((d.thisWeekVolume - d.lastWeekVolume) / d.lastWeekVolume) * 100);
-  const isPositiveChange = percentageChange >= 0;
+  const isPositiveChange = d.lastWeekVolume === 0 ? (d.thisWeekVolume > 0 ? true : false) : percentageChange >= 0;
+
+  const periodLabel = period === 'week' || period === 'lastweek' || period === 'twoweeksago' ? '本周' : period === 'month' ? '本月' : period === 'lastmonth' ? '上月' : period === 'year' ? '年度' : '本周';
 
   return (
     <div className="rounded-2xl p-5 bg-card border border-border">
-      <h2 className="text-base font-bold mb-4 flex items-center gap-2 text-foreground">
+      <h2 className="text-base font-bold mb-1 flex items-center gap-2 text-foreground">
         <Trophy className="w-[18px] h-[18px] text-primary" />
         渐进超负荷
         {isLoading && <span className="ml-auto text-[10px] text-muted-foreground animate-pulse">更新中…</span>}
       </h2>
+      <p className="text-xs text-muted-foreground mb-4">查看 {periodLabel} 数据（本周 vs 上周对比）</p>
 
       {/* 本周 vs 上周 */}
       <div className="grid grid-cols-2 gap-3 mb-4">
@@ -56,15 +63,24 @@ export const ProgressiveOverloadPanel: React.FC = () => {
       </div>
 
       {/* 百分比变化 */}
-      <div className={`flex items-center mb-4 p-3 rounded-xl border border-border ${isPositiveChange ? 'bg-primary/10' : 'bg-secondary'}`}>
-        {isPositiveChange ? (
-          <ArrowUp className="mr-2 w-4 h-4 text-primary" />
+      <div className={`flex items-center mb-4 p-3 rounded-xl border border-border ${d.lastWeekVolume === 0 && d.thisWeekVolume === 0 ? 'bg-secondary' : isPositiveChange ? 'bg-primary/10' : 'bg-secondary'}`}>
+        {d.lastWeekVolume === 0 && d.thisWeekVolume === 0 ? (
+          <span className="text-sm font-semibold text-muted-foreground">暂无对比数据</span>
+        ) : isPositiveChange ? (
+          <>
+            <ArrowUp className="mr-2 w-4 h-4 text-primary" />
+            <span className={`text-sm font-semibold ${isPositiveChange ? 'text-primary' : 'text-muted-foreground'}`}>
+              {isPositiveChange ? '+' : ''}{percentageChange}%（较上周）
+            </span>
+          </>
         ) : (
-          <ArrowDown className="mr-2 w-4 h-4 text-muted-foreground" />
+          <>
+            <ArrowDown className="mr-2 w-4 h-4 text-muted-foreground" />
+            <span className={`text-sm font-semibold ${isPositiveChange ? 'text-primary' : 'text-muted-foreground'}`}>
+              {isPositiveChange ? '+' : ''}{percentageChange}%（较上周）
+            </span>
+          </>
         )}
-        <span className={`text-sm font-semibold ${isPositiveChange ? 'text-primary' : 'text-muted-foreground'}`}>
-          {isPositiveChange ? '+' : ''}{percentageChange}%（较上周）
-        </span>
       </div>
 
       {/* 训练量趋势图 */}

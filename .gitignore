@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -30,9 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
+# env files (can not be ignored)
+.env*.local
+.env
 
 # vercel
 .vercel
@@ -41,11 +39,25 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# database
-prisma/*.db
-prisma/*.db-journal
-prisma/*.db-wal
-prisma/*.db-shm
+# Prisma
+/prisma/*.db
+/prisma/*.db-journal
 
-# debug / one-off scripts
-scripts/debug/
+# Local database
+*.db
+*.db-journal
+dev_backup.db
+prisma/dev_backup.db
+prisma/dev.db
+prisma/dev.db-journal
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Logs
+*.log
+
+# OS
+Thumbs.db

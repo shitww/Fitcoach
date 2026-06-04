@@ -109,12 +109,12 @@ export default function WarmupPanel({ muscleGroup, onComplete, onSkip }: WarmupP
           <>
             <button onClick={onSkip}
               className="flex-1 py-3 rounded-xl text-sm font-bold"
-              style={{ background: 'var(--surface-2)', color: 'var(--text-low)' }}>
+              style={{ background: 'rgba(52,211,153,0.12)', color: '#34D399', border: '1px solid rgba(52,211,153,0.3)' }}>
               直接训练
             </button>
             <button onClick={handleStart}
               className="flex-1 py-3 rounded-xl text-sm font-black"
-              style={{ background: 'rgb(var(--accent))', color: 'var(--accent-text)' }}>
+              style={{ background: '#34D399', color: '#000' }}>
               开始热身
             </button>
           </>
@@ -124,8 +124,9 @@ export default function WarmupPanel({ muscleGroup, onComplete, onSkip }: WarmupP
             onClick={allDone ? handleComplete : undefined}
             className="w-full py-3 rounded-xl text-sm font-black transition-all"
             style={{
-              background: allDone ? 'rgb(var(--accent))' : 'var(--surface-2)',
-              color: allDone ? 'var(--accent-text)' : 'var(--text-low)',
+              background: allDone ? '#34D399' : 'rgba(52,211,153,0.12)',
+              color: allDone ? '#000' : '#34D399',
+              border: allDone ? 'none' : '1px solid rgba(52,211,153,0.3)',
               cursor: allDone ? 'pointer' : 'default',
             }}>
             {allDone

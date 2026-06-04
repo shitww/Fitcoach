@@ -16,6 +16,7 @@ import { MUSCLE_GROUP_MAP } from '@/lib/exercise-constants';
 import { suppressSWReload, allowSWReload } from '@/lib/sw-reload';
 import { saveWorkoutOffline } from '@/lib/offline/workout-save';
 import { getUserStorageItem, setUserStorageItem, removeUserStorageItem } from '@/lib/user-storage';
+import { invalidateCache } from '@/lib/client-cache';
 import { useToast } from '@/components/Toast';
 import { useWorkoutEffects } from '@/hooks/useWorkoutEffects';
 import { useWorkoutHint } from '@/hooks/useWorkoutHint';
@@ -38,6 +39,7 @@ const WorkoutCompletionCard = dynamic(() => import('@/components/workout/Workout
 const ShareWorkoutCard = dynamic(() => import('@/components/workout/ShareWorkoutCard'), { ssr: false });
 const TrainingStatusBar = dynamic(() => import('@/components/workout/TrainingStatusBar'), { ssr: false });
 const PRArchive = dynamic(() => import('@/components/workout/PRArchive'), { ssr: false });
+const WorkoutControlsBar = dynamic(() => import('@/components/workout/WorkoutControlsBar'), { ssr: false });
 
 // ── Training OS Intelligence Layer (Phase 4B) ──────────────────────────────
 // Fully deferred — only loaded after the user starts a workout session.
@@ -707,6 +709,8 @@ export default function WorkoutController() {
   const selectExercise = async (exercise: string) => {
     setCurrentExercise(exercise);
     setTimerExercise(exercise.split(' (')[0]);
+    // 选动作后自动隐藏 WarmupPanel
+    setWarmupDone(true);
     if (!savedExercises.includes(exercise)) {
       setSavedExercises(prev => [exercise, ...prev].slice(0, 10));
     }
@@ -801,8 +805,8 @@ export default function WorkoutController() {
     if (!dbExercisesLoaded) return;
     // 清除 URL 参数，避免重复触发
     router.replace('/workout');
-    // 根据训练类型选择完成方式
-    // 给一点 tick 让状态同步
+    // 真正调用保存训练记录的函数
+    void finishWorkout();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, dbExercisesLoaded]);
 
@@ -1255,6 +1259,11 @@ export default function WorkoutController() {
       trainingNotes
     }));
     
+    // 检查 session 状态
+    if (!userId) {
+      logger.warn('[Workout] userId 为空，尝试从 session 重新获取');
+    }
+    
     try {
       const exercisesWithMuscleGroups = exercises.map(ex => {
         const cached = exerciseCache.get(ex.name);
@@ -1308,6 +1317,8 @@ export default function WorkoutController() {
 
         if (userId) removeUserStorageItem(userId, 'pending_workout');
         if (userId) removeUserStorageItem(userId, 'workout_session');
+        // 清除训练记录缓存，确保下次访问能获取最新数据
+        invalidateCache('/api/workout');
         setIsLoading(false);
         setCompletionWorkoutId(workoutId);
         setShowCompletionCard(true);
@@ -1365,7 +1376,7 @@ export default function WorkoutController() {
   };
 
   return (
-    <div className="min-h-screen px-4 py-5 sm:p-6 safe-bottom bg-background text-foreground">
+    <div className="min-h-screen px-4 py-5 sm:p-6 bg-background text-foreground" style={{ paddingBottom: '160px' }}>
 
       <div className="relative max-w-3xl mx-auto"
         style={{ animation: 'page-enter 0.35s cubic-bezier(0.22,1,0.36,1) both' }}>
@@ -1760,7 +1771,7 @@ export default function WorkoutController() {
             })()}
 
             {/* ── A1: Today's plan header — collapses after first set ── */}
-            {trainingType === 'strength' && (
+            {trainingType === 'strength' && !warmupDone && (
               <>
                 <WarmupPanel
                   muscleGroup={workoutMuscleGroup ?? undefined}
@@ -1968,29 +1979,7 @@ export default function WorkoutController() {
               );
             })()}
 
-            {/* Finish */}
-            {exercises.length > 0 && (
-              <div className="mt-6">
-                <button
-                  onClick={finishWorkout}
-                  disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl py-4 font-bold text-base text-black transition-all"
-                  style={{ background: 'var(--accent)', opacity: isLoading ? 0.6 : 1, cursor: isLoading ? 'not-allowed' : 'pointer' }}
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      保存中...
-                    </>
-                  ) : (
-                    <>
-                      <Check className="w-5 h-5" />
-                      完成训练
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
+            {/* 旧的"完成训练"按钮已迁移到底部固定按钮栏 (WorkoutControlsBar) */}
           {/* 训练备注（可选） */}
           <details className="mb-6 rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border)' }}>
             <summary className="flex items-center gap-2 px-4 py-3 cursor-pointer select-none"
@@ -2307,6 +2296,13 @@ export default function WorkoutController() {
         })()}
         exerciseNames={exercises.filter(e => e.sets.some(s => !s.isWarmup && s.completed)).map(e => e.name)}
         onClose={() => setShowShareCard(false)}
+      />
+
+      {/* 底部固定按钮栏：休息一下 / 完成训练 */}
+      <WorkoutControlsBar
+        userId={userId}
+        hasExercises={exercises.length > 0}
+        onFinish={finishWorkout}
       />
 
       {/* NumberPad overlay for mobile weight/reps input */}

@@ -41,6 +41,7 @@ export default function PWAInstallPrompt() {
   const [visible, setVisible] = useState(false)
   const [platform, setPlatform] = useState<Platform>(null)
   const deferredPrompt = useRef<BeforeInstallPromptEvent | null>(null)
+  const dismissedRef = useRef(false) // 阻止关闭后定时器再次触发
 
   useEffect(() => {
     // Never show if already installed or recently dismissed
@@ -53,6 +54,7 @@ export default function PWAInstallPrompt() {
       // Also listen for manual trigger from profile/settings pages
       function onManualTrigger() {
         clearTimeout(timer)
+        dismissedRef.current = false
         // Clear dismissal so the user can see the prompt immediately
         try { localStorage.removeItem(DISMISS_KEY) } catch {}
         setPlatform('ios')
@@ -60,6 +62,7 @@ export default function PWAInstallPrompt() {
       }
 
       timer = setTimeout(() => {
+        if (dismissedRef.current) return
         setPlatform('ios')
         setVisible(true)
       }, 5000)
@@ -79,6 +82,7 @@ export default function PWAInstallPrompt() {
       e.preventDefault()
       deferredPrompt.current = e as BeforeInstallPromptEvent
       showTimer = setTimeout(() => {
+        if (dismissedRef.current) return
         setPlatform('android')
         setVisible(true)
       }, 4000)
@@ -91,6 +95,7 @@ export default function PWAInstallPrompt() {
     // Manual trigger from profile/settings — show immediately
     function onManualTrigger() {
       clearTimeout(showTimer)
+      dismissedRef.current = false
       try { localStorage.removeItem(DISMISS_KEY) } catch {}
       setPlatform('android')
       setVisible(true)
@@ -117,6 +122,7 @@ export default function PWAInstallPrompt() {
   }
 
   function handleDismiss() {
+    dismissedRef.current = true
     saveDismissal()
     setVisible(false)
   }
@@ -238,19 +244,22 @@ export default function PWAInstallPrompt() {
 
       {/* Dismiss */}
       <button
-        onClick={handleDismiss}
+        onClick={(e) => { e.stopPropagation(); handleDismiss() }}
         aria-label="关闭安装提示"
         style={{
           flexShrink: 0,
-          padding: 6,
+          width: 32,
+          height: 32,
           borderRadius: 8,
           border: 'none',
           cursor: 'pointer',
-          background: 'transparent',
-          color: 'rgba(255,255,255,0.35)',
+          background: 'rgba(255,255,255,0.08)',
+          color: 'rgba(255,255,255,0.5)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          lineHeight: 0,
         }}
       >
         <X size={15} />

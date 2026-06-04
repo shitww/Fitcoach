@@ -111,6 +111,29 @@
   /* VNext semantic overlays (no legacy hex/rgba) */
   --overlay: 0 0 0;
   --overlay-foreground: 245 245 245;
+
+  /* ── Semantic surface & text (VNext) ── */
+  /* surface = card, surface-2 = secondary, surface-3 = muted */
+  --surface: rgb(var(--card));
+  --surface-2: rgb(var(--secondary));
+  --surface-3: rgb(var(--muted));
+  --border-accent: color-mix(in srgb, var(--primary) 25%, transparent);
+
+  /* Text hierarchy */
+  --text-high: rgb(var(--card-foreground));
+  --text-med: rgb(var(--secondary-foreground));
+  --text-low: rgb(var(--muted-foreground));
+  --text-faint: color-mix(in srgb, var(--foreground) 40%, transparent);
+
+  /* Accent variants */
+  --accent: rgb(var(--primary));
+  --accent-dim: color-mix(in srgb, var(--primary) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--primary) 25%, transparent);
+  --accent-text: rgb(var(--primary-foreground));
+
+  /* Nav / top bar */
+  --nav-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --top-bg: color-mix(in srgb, var(--background) 95%, transparent);
 }
 
 /* ── Light theme ─────────────────────────────────────── */
@@ -146,6 +169,28 @@
   --ring: 0 0 0;
   --overlay: 255 255 255;
   --overlay-foreground: 18 18 22;
+
+  /* ── Semantic surface & text (VNext) ── */
+  --surface: rgb(var(--card));
+  --surface-2: rgb(var(--secondary));
+  --surface-3: rgb(var(--muted));
+  --border-accent: color-mix(in srgb, var(--primary) 25%, transparent);
+
+  /* Text hierarchy */
+  --text-high: rgb(var(--card-foreground));
+  --text-med: rgb(var(--secondary-foreground));
+  --text-low: rgb(var(--muted-foreground));
+  --text-faint: color-mix(in srgb, var(--foreground) 40%, transparent);
+
+  /* Accent variants */
+  --accent: rgb(var(--primary));
+  --accent-dim: color-mix(in srgb, var(--primary) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--primary) 25%, transparent);
+  --accent-text: rgb(var(--primary-foreground));
+
+  /* Nav / top bar */
+  --nav-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --top-bg: color-mix(in srgb, var(--background) 95%, transparent);
 }
 
 /* Immediately apply background to html to prevent flash */
@@ -536,6 +581,27 @@ html {
   0%   { opacity: 1; }
   40%  { opacity: 0.5; }
   100% { opacity: 1; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%      { transform: scale(1.02); opacity: 1;   }
+}
+
+/* ── 训练"完成此组"按钮 ── */
+.btn-log-active {
+  background: rgb(var(--success));
+  color: rgb(var(--success-foreground));
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.35);
+}
+.btn-log-idle {
+  background: var(--surface-2);
+  color: var(--text-med);
+  border: 2px dashed var(--border);
+  cursor: not-allowed;
+  opacity: 0.85;
 }
 
 /* ── Reduced motion ── */

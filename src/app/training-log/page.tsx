@@ -50,15 +50,16 @@ function TrainingAnalysisContent() {
   const [timeRange, setTimeRange] = useState('month')
   const cacheKey = `training-analysis:${timeRange}`
   const cached = getCached<any>(cacheKey)
-  const [summary, setSummary] = useState<any>(() => getCached<any>(`training-analysis:month`)?.summary ?? null)
-  const [records, setRecords] = useState<any[]>(() => getCached<any>(`training-analysis:month`)?.records ?? [])
-  const [recentWorkouts, setRecentWorkouts] = useState<any[]>(() => getCached<any>(`training-analysis:month`)?.recentWorkouts ?? [])
-  const [loading, setLoading] = useState(() => !getCached<any>(`training-analysis:month`))
+  const [summary, setSummary] = useState<any>(() => cached?.summary ?? null)
+  const [records, setRecords] = useState<any[]>(() => cached?.records ?? [])
+  const [recentWorkouts, setRecentWorkouts] = useState<any[]>(() => cached?.recentWorkouts ?? [])
+  const [loading, setLoading] = useState(() => !cached)
   const [showTimeDropdown, setShowTimeDropdown] = useState(false)
   const [weeklyReport, setWeeklyReport] = useState<any>(null)
   const [weeklyLoading, setWeeklyLoading] = useState(false)
   const [weeklyRequested, setWeeklyRequested] = useState(false)
   const [trendsData, setTrendsData] = useState<any[]>([])
+  const [fetchError, setFetchError] = useState<string | null>(null)
 
   const TIME_OPTIONS = [
     { value: 'week',        label: '本周' },
@@ -72,6 +73,7 @@ function TrainingAnalysisContent() {
 
   const fetchData = async () => {
     try {
+      setFetchError(null)
       const periodParam = hasCustomRange
         ? `custom&start=${customStart}&end=${customEnd}`
         : timeRange
@@ -93,6 +95,7 @@ function TrainingAnalysisContent() {
       setCached(cacheKey, { summary: sumData, records: (recData?.records || []).slice(0, 5), recentWorkouts: wData?.data || [] })
     } catch (e) {
       logger.warn("[TrainingAnalysis] fetch error:", e)
+      setFetchError("加载失败，请检查网络后重试")
     } finally {
       setLoading(false)
     }
@@ -102,6 +105,9 @@ function TrainingAnalysisContent() {
     // eslint-disable-next-line
     if (status === "authenticated") fetchData()
     else if (status === "unauthenticated") router.replace("/auth/signin")
+    // Clear weekly report when time range changes
+    setWeeklyReport(null)
+    setWeeklyRequested(false)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, timeRange, customStart, customEnd, router])
 
@@ -194,6 +200,13 @@ function TrainingAnalysisContent() {
         {/* 统计卡片 */}
         {loading ? (
           <SkeletonStatGrid cols={4} className="mb-6" />
+        ) : fetchError ? (
+          <div className="rounded-2xl p-4 mb-4 bg-danger/10 border border-danger/20 flex items-center justify-between">
+            <span className="text-sm text-danger">{fetchError}</span>
+            <button onClick={fetchData} className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-danger/20 text-danger">
+              重试
+            </button>
+          </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
             {[
@@ -300,7 +313,7 @@ function TrainingAnalysisContent() {
             <TrendingUp className="w-4 h-4 text-primary" />
             <span className="text-sm font-bold">超负荷分析</span>
           </div>
-          <ProgressiveOverloadPanel />
+          <ProgressiveOverloadPanel period={timeRange} />
         </div>
 
         {/* 训练量趋势 */}

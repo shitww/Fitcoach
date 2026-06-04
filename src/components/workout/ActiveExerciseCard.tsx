@@ -702,24 +702,36 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
             </button>
           )
         ) : (
-          <button
-            onClick={onLogSet}
-            disabled={!canLog || isLoading}
-            className="w-full flex items-center justify-center gap-2 rounded-2xl py-4 font-black text-base transition-all active:scale-[0.97]"
-            style={{
-              background: 'rgb(var(--accent))',
-              color: 'var(--accent-text)',
-              opacity: !canLog || isLoading ? 0.45 : 1,
-              boxShadow: isLastHint && canLog ? '0 0 24px var(--wo-strength-shadow)' : 'none',
-              touchAction: 'manipulation',
-            }}
-          >
-            {isLoading
-              ? <Loader2 className="w-5 h-5 animate-spin" />
-              : <Check className="w-5 h-5" />
-            }
-            {isLoading ? '保存中…' : setLabel}
-          </button>
+          <div className="relative">
+            {/* 引导提示 */}
+            <div className="flex items-center justify-center gap-1.5 mb-2 text-xs font-bold"
+              style={{ color: 'rgb(var(--accent))' }}>
+              <ChevronDown className="w-3.5 h-3.5" />
+              <span>填好重量和次数后点击下方按钮记录此组</span>
+              <ChevronDown className="w-3.5 h-3.5" />
+            </div>
+            <button
+              onClick={onLogSet}
+              disabled={!canLog || isLoading}
+              className={[
+                'w-full flex items-center justify-center gap-2 rounded-2xl py-5 font-black text-lg transition-all active:scale-[0.97]',
+                canLog && !isLoading ? 'btn-log-active' : 'btn-log-idle',
+              ].join(' ')}
+              style={{
+                boxShadow: isLastHint && canLog ? '0 0 24px var(--wo-strength-shadow)' : 'none',
+                touchAction: 'manipulation',
+                animation: !canLog ? 'pulse-subtle 1.6s ease-in-out infinite' : 'none',
+              }}
+            >
+              {isLoading
+                ? <Loader2 className="w-5 h-5 animate-spin" />
+                : <Check className="w-5 h-5" />
+              }
+              <span style={{ color: 'inherit' }}>
+                {isLoading ? '保存中…' : setLabel}
+              </span>
+            </button>
+          </div>
         )}
 
         {hint && (
